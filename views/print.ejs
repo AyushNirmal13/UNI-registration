@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Print Preview • <%= record.studentId %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/css/style.css" rel="stylesheet" />
+  <style>
+    /* Print-friendly tweaks */
+    .print-actions { margin: 1rem 0; }
+    @media print {
+      .print-actions { display: none; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container narrow">
+    <div class="print-actions">
+      <a href="/dashboard" class="button">Back to Dashboard</a>
+      <button onclick="window.print()">Print</button>
+    </div>
+
+    <section class="card">
+      <h1 style="margin-bottom:0.5rem;">University Registration</h1>
+      <p class="muted" style="margin-top:0;">Student ID: <strong><%= record.studentId %></strong></p>
+      <hr />
+
+      <dl class="kv">
+        <dt>Name</dt><dd><%= record.name || '—' %></dd>
+        <dt>Address</dt><dd><%= record.address || '—' %></dd>
+        <dt>Subject</dt><dd><%= record.subject || '—' %></dd>
+        <dt>Phone</dt><dd><%= record.phone || '—' %></dd>
+        <dt>Email</dt><dd><%= record.email || '—' %></dd>
+        <dt>Generated</dt><dd><%= new Date().toLocaleString() %></dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "university-registration",
+  "version": "1.0.0",
+  "description": "University registration form with login via student ID (ID=Password), MongoDB + Express + EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "express-session": "^1.17.3",
+    "mongoose": "^8.6.0"
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard • University Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">University Registration</div>
+    <nav>
+      <span class="muted">Logged in as: <strong><%= studentId %></strong></span>
+      <a class="btn" href="/form">Registration Form</a>
+      <a class="btn" href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <% if (error) { %>
+      <div class="alert error"><%= error %></div>
+    <% } %>
+    <% if (notice) { %>
+      <div class="alert success"><%= notice %></div>
+    <% } %>
+
+    <h1>Dashboard</h1>
+
+    <% if (!record) { %>
+      <div class="card">
+        <p>No registration found for <strong><%= studentId %></strong>.</p>
+        <a href="/form" class="button">Create your registration</a>
+      </div>
+    <% } else { %>
+      <section class="card">
+        <h2>Your Registration</h2>
+        <dl class="kv">
+          <dt>Student ID</dt><dd><%= record.studentId %></dd>
+          <dt>Name</dt><dd><%= record.name || '—' %></dd>
+          <dt>Address</dt><dd><%= record.address || '—' %></dd>
+          <dt>Subject</dt><dd><%= record.subject || '—' %></dd>
+          <dt>Phone</dt><dd><%= record.phone || '—' %></dd>
+          <dt>Email</dt><dd><%= record.email || '—' %></dd>
+          <dt>Last Updated</dt><dd><%= record.updatedAt.toLocaleString() %></dd>
+        </dl>
+
+        <div class="actions">
+          <a class="button" href="/form">Edit / Update</a>
+          <a class="button" href="/print" target="_blank">Print Preview</a>
+          <form method="post" action="/delete" onsubmit="return confirm('Delete your registration? This cannot be undone.');" style="display:inline-block;">
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        </div>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

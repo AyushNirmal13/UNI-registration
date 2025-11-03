@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login • University Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">University Registration</div>
+  </header>
+
+  <main class="container narrow">
+    <% if (error) { %>
+      <div class="alert error"><%= error %></div>
+    <% } %>
+    <% if (notice) { %>
+      <div class="alert success"><%= notice %></div>
+    <% } %>
+
+    <h1>Student Login</h1>
+    <p class="muted">
+      For this demo, login succeeds only if <strong>Student ID = Password</strong>.
+    </p>
+
+    <form method="post" action="/login" class="card form">
+      <label for="studentId">Student ID</label>
+      <input id="studentId" name="studentId" type="text" required autofocus />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+  </main>
+</body>
+</html>
